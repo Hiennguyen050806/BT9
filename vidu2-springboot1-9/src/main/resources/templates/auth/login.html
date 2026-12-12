@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-page">
+<div class="auth-card">
+    <h2>Đăng nhập UTEShop</h2>
+
+    <div th:if="${param.error}" class="alert error">
+        Username/email hoặc password không đúng
+    </div>
+
+    <div th:if="${param.logout}" class="alert success">
+        Bạn đã đăng xuất
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <div>
+            <label>Username hoặc Email</label>
+            <input type="text"
+                   name="username"
+                   placeholder="user01 hoặc user01@gmail.com"
+                   required autofocus>
+        </div>
+
+        <div>
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="123456"
+                   required>
+        </div>
+
+        <button type="submit" class="btn primary full">Đăng nhập</button>
+    </form>
+</div>
+</body>
+</html>

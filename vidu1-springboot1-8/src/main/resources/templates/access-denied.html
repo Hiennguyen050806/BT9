@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Không có quyền truy cập')}"></head>
+<body class="auth-page">
+<div class="auth-card">
+    <h1>403 - Access Denied</h1>
+    <p>Bạn không có quyền truy cập trang này (chỉ dành cho ADMIN).</p>
+    <a class="btn primary" th:href="@{/}">Về trang chủ</a>
+</div>
+</body>
+</html>

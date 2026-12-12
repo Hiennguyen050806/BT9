@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Trang chủ')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container">
+    <div class="panel">
+        <h1>Home - Ví dụ 1 (Spring Security 7 + Thymeleaf không dùng Dialect)</h1>
+        <div th:if="${currentUser != null}">
+            <p>Xin chào: <strong th:text="${currentUser.fullName}">User</strong></p>
+            <p>Email: <span th:text="${currentUser.email}">email</span></p>
+            <p>Role: <span th:text="${currentUser.roleName}">USER</span></p>
+        </div>
+        <div th:if="${currentUser == null}">
+            <p>Bạn chưa đăng nhập. Hãy <a th:href="@{/login}">đăng nhập</a> bằng tài khoản mẫu:</p>
+            <ul>
+                <li>Admin: <code>trungnh@hcmute.edu.vn</code> / <code>123456</code></li>
+                <li>User: <code>user@hcmute.edu.vn</code> / <code>123456</code></li>
+            </ul>
+        </div>
+    </div>
+</main>
+<footer class="footer">© 2026 IOTSTAR SHOP - Ví dụ 1</footer>
+</body>
+</html>
